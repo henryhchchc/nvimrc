@@ -35,12 +35,12 @@
       "version": ">=0.0.0"
     },
     "nvim-treesitter": {
-      "rev": "5cd21b87616e532f40c0dea11ec35b42e3301d17",
+      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
     "nvim-web-devicons": {
-      "rev": "55ded669f2adc8bbf486a2f1a4c27e25d67f0e5e",
+      "rev": "ff24e6b2dca4468aceb55418aa6938273dadb8eb",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
     "plenary.nvim": {
@@ -49,7 +49,7 @@
       "version": ">=0.0.0"
     },
     "schemastore.nvim": {
-      "rev": "49f52cae39778aac063ed42de79e0bf19666efef",
+      "rev": "fedd44cc5302fb574bee8342e076df752d3873e8",
       "src": "https://github.com/b0o/schemastore.nvim"
     },
     "telescope.nvim": {
