@@ -17,12 +17,11 @@ vim.api.nvim_create_autocmd({ "BufLeave", "FocusLost", "InsertEnter", "WinLeave"
   end,
 })
 
--- Highlight yanked text
-local highlight_yanked = vim.api.nvim_create_augroup("highlight_yanked", {})
-vim.api.nvim_create_autocmd("TextYankPost", {
-  group = highlight_yanked,
+-- Highlight yanked and pasted text
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+  group = vim.api.nvim_create_augroup("highlight_operation", {}),
   callback = function ()
-    vim.hl.on_yank({ timeout = 200 })
+    vim.hl.hl_op({ timeout = 200 })
   end,
 })
 
@@ -63,8 +62,7 @@ vim.api.nvim_create_autocmd("FileType", {
   pattern = close_window_filetypes,
   callback = function (event)
     vim.bo[event.buf].buflisted = false
-    vim.keymap.set("n", "q", vim.cmd.close, { desc = "Close window", buf = event.buf })
-    vim.keymap.set("n", "<C-c>", vim.cmd.close, { desc = "Close window", buf = event.buf })
+    vim.keymap.set("n", { "q", "<C-c>" }, vim.cmd.close, { desc = "Close window", buf = event.buf })
   end,
 })
 

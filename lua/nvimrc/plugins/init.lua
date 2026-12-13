@@ -12,6 +12,5 @@ vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
     require("crates").setup({})
   end,
 })
-require("oil").setup()
 require("ibl").setup()
 require("nvim-surround").setup()

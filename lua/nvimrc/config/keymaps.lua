@@ -18,18 +18,14 @@ vim.keymap.set("n", "H", "^", { desc = "Start of line (non-blank)" })
 vim.keymap.set("n", "L", "$", { desc = "End of line" })
 vim.keymap.set("n", "<leader><leader>", "<C-^>", { desc = "Alternate most recent buffers" })
 
-local function open_cfile()
-  local file_name = vim.fn.expand("<cfile>")
-  if vim.env.SSH_TTY then
-    vim.notify("Cannot open file over SSH.\nThe link is copied via OSC 52.", vim.log.levels.INFO)
-    local osc52_seq = string.format("\x1b]52;c;%s\a", vim.base64.encode(file_name))
-    vim.api.nvim_ui_send(osc52_seq)
-  else
-    vim.ui.open(file_name)
-  end
+if vim.env.SSH_TTY then
+  local copy = require("vim.ui.clipboard.osc52").copy("+")
+  vim.keymap.set("n", "gx", function ()
+    copy({ vim.fn.expand("<cfile>") })
+    vim.notify("Copied link via OSC 52", vim.log.levels.INFO)
+  end, { desc = "Copy the file or link under the cursor" })
 end
 
-vim.keymap.set("n", "gx", open_cfile, { desc = "Open the file or link under the cursor" })
 vim.keymap.set("n", "<esc>", vim.cmd.nohlsearch, { desc = "Clear search highlight" })
 vim.keymap.set("n", "j", "v:count == 0 ? 'gj' : 'j'", { expr = true, silent = true })
 vim.keymap.set("n", "k", "v:count == 0 ? 'gk' : 'k'", { expr = true, silent = true })
@@ -51,10 +47,7 @@ vim.keymap.set({ "i", "c" }, "<C-j>", "<Down>")
 vim.keymap.set({ "i", "c" }, "<C-k>", "<Up>")
 vim.keymap.set({ "i", "c" }, "<C-l>", "<Right>")
 
-vim.keymap.set({ "n", "i", "c", "v", "o" }, "<Up>", "<Nop>")
-vim.keymap.set({ "n", "i", "c", "v", "o" }, "<Down>", "<Nop>")
-vim.keymap.set({ "n", "i", "c", "v", "o" }, "<Left>", "<Nop>")
-vim.keymap.set({ "n", "i", "c", "v", "o" }, "<Right>", "<Nop>")
+vim.keymap.set({ "n", "i", "c", "v", "o" }, { "<Up>", "<Down>", "<Left>", "<Right>" }, "<Nop>")
 
 -- Global LSP mappings: usable without a client attached to the current buffer.
 vim.keymap.set("n", "<leader>dq", vim.diagnostic.setqflist, { desc = "Send diagnostics to quickfix list" })

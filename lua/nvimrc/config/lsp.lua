@@ -48,7 +48,7 @@ local function setup_autoformat(client, bufnr)
   if vim.b[bufnr].autoformat == nil then
     vim.b[bufnr].autoformat = true
   end
-  vim.bo[bufnr].formatexpr = "v:lua.vim.lsp.formatexpr(#{timeout_ms:250})"
+  vim.bo[bufnr].formatexpr = function () return vim.lsp.formatexpr({ timeout_ms = 250 }) end
 
   vim.keymap.set("n", "<leader>uf", function ()
     utils.toggle_buf_var("autoformat")

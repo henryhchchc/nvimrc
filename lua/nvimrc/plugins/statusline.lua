@@ -13,7 +13,7 @@ local function lsp_status()
 end
 
 function _G.NvimrcStatuslineLspClick()
-  vim.cmd.LspInfo()
+  vim.cmd.checkhealth("vim.lsp")
 end
 
 local function autoformat_status()

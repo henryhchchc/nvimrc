@@ -43,11 +43,6 @@
       "rev": "55ded669f2adc8bbf486a2f1a4c27e25d67f0e5e",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
-    "oil.nvim": {
-      "rev": "17c0a8faaf48298a0c0cfb0d757c0eaee4ff7a32",
-      "src": "https://github.com/stevearc/oil.nvim",
-      "version": ">=0.0.0"
-    },
     "plenary.nvim": {
       "rev": "50012918b2fc8357b87cff2a7f7f0446e47da174",
       "src": "https://github.com/nvim-lua/plenary.nvim",

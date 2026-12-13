@@ -6,7 +6,6 @@ return {
   "comment",
   "cpp",
   "css",
-  "diff",
   "dockerfile",
   "editorconfig",
   "fish",

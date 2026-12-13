@@ -2,7 +2,7 @@
 
 ## Requirements
 
-Neovim 0.12+, Git, a C compiler, `tree-sitter` CLI 0.26.1+, `curl`, and `tar`.
+Neovim 0.13+, Git, a C compiler, `tree-sitter` CLI 0.26.1+, `curl`, and `tar`.
 Install language servers separately.
 
 ## Installation

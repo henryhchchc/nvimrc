@@ -8,26 +8,21 @@ vim.pack.add({
   { src = "https://github.com/kylechui/nvim-surround", version = vim.version.range("*") },
   { src = "https://github.com/nvim-treesitter/nvim-treesitter", version = "main" },
   { src = "https://github.com/nvim-tree/nvim-web-devicons" },
-  { src = "https://github.com/stevearc/oil.nvim", version = vim.version.range("*") },
   { src = "https://github.com/nvim-lua/plenary.nvim", version = vim.version.range("*") },
   { src = "https://github.com/b0o/schemastore.nvim" },
   { src = "https://github.com/nvim-telescope/telescope.nvim", version = vim.version.range("*") },
 })
 
 vim.api.nvim_create_user_command("PackSync", function ()
-  local inactive = vim.iter(vim.pack.get())
-      :filter(function (plugin) return not plugin.active end)
-      :map(function (plugin) return plugin.spec.name end)
-      :totable()
-
+  local inactive = vim.fn.getcompletion("packdel ", "cmdline")
   if #inactive > 0 then
     table.sort(inactive)
     local choice = vim.fn.confirm("Remove unused packages?\n" .. table.concat(inactive, "\n"), "&Yes\n&No", 2)
     if choice ~= 1 then
       return
     end
-    vim.pack.del(inactive)
+    vim.cmd.packdel("++all")
   end
 
-  vim.pack.update()
+  vim.cmd.packupdate()
 end, { desc = "Remove unused packages and review updates; restart after editing pack.lua first" })

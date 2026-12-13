@@ -81,7 +81,7 @@ vim.g.loaded_netrwPlugin = 1
 vim.g.loaded_remote_plugins = 1
 vim.g.loaded_tarPlugin = 1
 vim.g.loaded_tutor_mode_plugin = 1
-vim.g.loaded_zipPlugin = 1
+vim.g.loaded_nvim_zip_plugin = 1
 
 -- Disable programming language providers
 vim.g.loaded_node_provider = 0

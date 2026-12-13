@@ -1,42 +1,15 @@
 local parsers = require("nvimrc.parsers")
 
---- Parsers that are only ever injected into another language's tree. They are
---- never a filetype, so they must not be used as a FileType pattern.
-local injected_only = {
-  comment = true,
-  markdown_inline = true,
-}
+vim.treesitter.language.register("latex", "plaintex")
+vim.treesitter.language.register("robots_txt", "robots")
 
---- Parsers whose name differs from the Neovim filetype(s) they serve. These
---- filetypes are used as the FileType pattern in place of the parser name and
---- have to be registered against the parser: vim.treesitter.start() resolves
---- the language from the filetype and would otherwise look for a parser named
---- after the filetype and find none.
-local filetype_aliases = {
-  bash = { "sh" },
-  bibtex = { "bib" },
-  git_config = { "gitconfig" },
-  git_rebase = { "gitrebase" },
-  ini = { "dosini" },
-  javascript = { "javascript", "javascriptreact" },
-  json = { "json", "jsonc" },
-  latex = { "plaintex", "tex" },
-  robots_txt = { "robots" },
-  ssh_config = { "sshconfig" },
-  tsx = { "typescriptreact" },
-  vimdoc = { "help" },
-}
-
-local filetypes = {}
+-- Neovim bundles diff. The comment parser is only used for injections.
+local enabled = { diff = true }
 for _, parser in ipairs(parsers) do
-  local aliases = filetype_aliases[parser]
-  if aliases then
-    vim.list_extend(filetypes, aliases)
-  elseif not injected_only[parser] then
-    filetypes[#filetypes + 1] = parser
+  if parser ~= "comment" and parser ~= "markdown_inline" then
+    enabled[parser] = true
   end
 end
-
 
 vim.api.nvim_create_autocmd("User", {
   pattern = "TSUpdate",
@@ -52,11 +25,9 @@ vim.api.nvim_create_autocmd("User", {
 
 ---@param bufnr integer
 local function start(bufnr)
-  if not vim.api.nvim_buf_is_loaded(bufnr)
-      or not vim.list_contains(filetypes, vim.bo[bufnr].filetype)
-  then
-    return
-  end
+  if not vim.api.nvim_buf_is_loaded(bufnr) then return end
+  local lang = vim.treesitter.language.get_lang(vim.bo[bufnr].filetype)
+  if not lang or not enabled[lang] then return end
 
   local ok, parser = pcall(vim.treesitter.get_parser, bufnr)
   if not ok or not parser then
@@ -64,12 +35,8 @@ local function start(bufnr)
   end
 
   vim.treesitter.start(bufnr)
-  vim.bo[bufnr].indentexpr = "v:lua.require('nvim-treesitter').indentexpr()"
+  vim.bo[bufnr].indentexpr = require("nvim-treesitter").indentexpr
   require("nvimrc.config.folding").refresh(bufnr)
-end
-
-for parser, aliases in pairs(filetype_aliases) do
-  vim.treesitter.language.register(parser, aliases)
 end
 
 vim.api.nvim_create_autocmd({ "FileType", "BufWinEnter" }, {
