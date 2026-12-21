@@ -16,11 +16,6 @@ vim.pack.add({
 vim.api.nvim_create_user_command("PackSync", function ()
   local inactive = vim.fn.getcompletion("packdel ", "cmdline")
   if #inactive > 0 then
-    table.sort(inactive)
-    local choice = vim.fn.confirm("Remove unused packages?\n" .. table.concat(inactive, "\n"), "&Yes\n&No", 2)
-    if choice ~= 1 then
-      return
-    end
     vim.cmd.packdel("++all")
   end
 
