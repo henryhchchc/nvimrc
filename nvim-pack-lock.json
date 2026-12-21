@@ -1,7 +1,7 @@
 {
   "plugins": {
     "catppuccin": {
-      "rev": "edefef779ab08ce1a4a404713e3012b0d202bd35",
+      "rev": "0fc09c2756ba025daca0ade5134665cadd78c5c9",
       "src": "https://github.com/catppuccin/nvim",
       "version": "'main'"
     },
@@ -25,7 +25,7 @@
       "src": "https://github.com/nvim-mini/mini.statusline"
     },
     "nvim-lspconfig": {
-      "rev": "4648fd8ba5c678d7e2db75ae44ffac269bb589d8",
+      "rev": "f196f193519c804a86a0bf84d31663c3e80f6625",
       "src": "https://github.com/neovim/nvim-lspconfig",
       "version": ">=0.0.0"
     },
@@ -35,12 +35,12 @@
       "version": ">=0.0.0"
     },
     "nvim-treesitter": {
-      "rev": "194492ac65136f5ad94e1815624cc8c2c59851c1",
+      "rev": "ac130d8d0b6bbcd7e1bb77c350790739557b224b",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
     "nvim-web-devicons": {
-      "rev": "ff24e6b2dca4468aceb55418aa6938273dadb8eb",
+      "rev": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
     "plenary.nvim": {
@@ -49,7 +49,7 @@
       "version": ">=0.0.0"
     },
     "schemastore.nvim": {
-      "rev": "fedd44cc5302fb574bee8342e076df752d3873e8",
+      "rev": "1d0f91de33e3c508cd872129332704a4201d262c",
       "src": "https://github.com/b0o/schemastore.nvim"
     },
     "telescope.nvim": {
