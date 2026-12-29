@@ -36,10 +36,9 @@ local function start(bufnr)
 
   vim.treesitter.start(bufnr)
   vim.bo[bufnr].indentexpr = require("nvim-treesitter").indentexpr
-  require("nvimrc.config.folding").refresh(bufnr)
 end
 
-vim.api.nvim_create_autocmd({ "FileType", "BufWinEnter" }, {
+vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("nvimrc_treesitter", { clear = true }),
   callback = function (event) start(event.buf) end,
 })
@@ -83,6 +82,7 @@ vim.api.nvim_create_user_command("TSParsersSync", function ()
     end
     for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
       start(bufnr)
+      require("nvimrc.config.folding").refresh(bufnr)
     end
     vim.notify("Tree-sitter parsers are up to date", vim.log.levels.INFO)
   end
