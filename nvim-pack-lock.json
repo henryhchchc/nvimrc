@@ -6,7 +6,7 @@
       "version": "'main'"
     },
     "crates.nvim": {
-      "rev": "afcd1cc3eeceb5783676fc8464389b9216a29d05",
+      "rev": "2e62fb3edcaceb177f7167554610f89907d39756",
       "src": "https://github.com/saecki/crates.nvim",
       "version": ">=0.0.0"
     },
@@ -35,12 +35,12 @@
       "version": ">=0.0.0"
     },
     "nvim-treesitter": {
-      "rev": "7691d6af4e970f33c80369e25bd151c62b21d04d",
+      "rev": "1285aae97d646781e5993b751d30ec546a27da9a",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
     "nvim-web-devicons": {
-      "rev": "a4ae0b8c865d28e45eb364168ec0548cc54ab82b",
+      "rev": "1058ecdb7f3b6395dd464b02581ee0e4b1ff44d9",
       "src": "https://github.com/nvim-tree/nvim-web-devicons"
     },
     "plenary.nvim": {
@@ -49,7 +49,7 @@
       "version": ">=0.0.0"
     },
     "schemastore.nvim": {
-      "rev": "9af67c7f3b059857c51b0d663c0d6eb8182e8b94",
+      "rev": "a3f6efeeab25a8123f7fb1f09af0caefdfefa8f9",
       "src": "https://github.com/b0o/schemastore.nvim"
     },
     "telescope.nvim": {
