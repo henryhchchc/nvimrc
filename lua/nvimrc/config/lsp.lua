@@ -55,6 +55,7 @@ local function setup_autoformat(client, bufnr)
   end, { desc = "Toggle autoformat", buf = bufnr })
 end
 
+local highlight_group = vim.api.nvim_create_augroup("nvimrc_document_highlight", {})
 local setup_folding = require("nvimrc.config.folding").refresh
 
 ---@param client vim.lsp.Client
@@ -64,7 +65,8 @@ local function setup_document_highlight(client, bufnr)
     return
   end
 
-  local group = vim.api.nvim_create_augroup(("lsp_document_highlight_%d"):format(bufnr), { clear = true })
+  local group = highlight_group
+  vim.api.nvim_clear_autocmds({ group = group, buf = bufnr })
   vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
     buf = bufnr,
     group = group,
