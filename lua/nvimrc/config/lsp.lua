@@ -149,10 +149,20 @@ local function setup_attach()
   })
 end
 
+---@param bufnr integer
+---@param clients? vim.lsp.Client[]
+local function can_format(bufnr, clients)
+  if not vim.b[bufnr].autoformat then return false end
+  for _, client in ipairs(clients or vim.lsp.get_clients({ bufnr = bufnr })) do
+    if client:supports_method("textDocument/formatting", bufnr) then return true end
+  end
+  return false
+end
+
 vim.api.nvim_create_autocmd("BufWritePre", {
   group = vim.api.nvim_create_augroup("nvimrc_autoformat", { clear = true }),
   callback = function (event)
-    if require("nvimrc.config.lsp").can_format(event.buf) then
+    if can_format(event.buf) then
       vim.lsp.buf.format({ bufnr = event.buf })
     end
   end,
@@ -162,15 +172,4 @@ setup_attach()
 
 vim.lsp.enable(require("nvimrc.servers"))
 
----@class nvimrc.Lsp
----@field can_format fun(bufnr: integer): boolean?
----@type nvimrc.Lsp
-return {
-  ---@param bufnr integer
-  ---@return boolean?
-  can_format = function (bufnr)
-    return vim.b[bufnr].autoformat and #vim.lsp.get_clients({
-      bufnr = bufnr, method = "textDocument/formatting",
-    }) > 0
-  end,
-}
+return { can_format = can_format }

@@ -1,23 +1,25 @@
 local statusline = require("mini.statusline")
 
-local function lsp_status()
-  local clients = vim.iter(vim.lsp.get_clients({ bufnr = 0 }))
-      :filter(function (client) return client.name ~= "typos_lsp" end)
-      :map(function (client) return client.name end)
-      :totable()
-  if #clients == 0 then
-    return ""
+local can_format = require("nvimrc.config.lsp").can_format
+
+local function lsp_status(clients)
+  local count, first, second = 0, "", ""
+  for _, client in ipairs(clients) do
+    if client.name ~= "typos_lsp" then
+      count = count + 1
+      if count == 1 then first = client.name end
+      if count == 2 then second = client.name end
+    end
   end
-  local names = #clients <= 2 and table.concat(clients, " & ") or string.format("%d LSP Servers", #clients)
+  if count == 0 then return "" end
+  local names = first
+  if count == 2 then names = first .. " & " .. second end
+  if count > 2 then names = string.format("%d LSP Servers", count) end
   return "%@v:lua.NvimrcStatuslineLspClick@ " .. names:gsub("%%", "%%%%") .. "%X"
 end
 
 function _G.NvimrcStatuslineLspClick()
   vim.cmd.checkhealth("vim.lsp")
-end
-
-local function autoformat_status()
-  return require("nvimrc.config.lsp").can_format(vim.api.nvim_get_current_buf()) and "󰁨" or ""
 end
 
 local function word_count()
@@ -35,6 +37,8 @@ end
 statusline.setup({
   content = {
     active = function ()
+      local bufnr = vim.api.nvim_get_current_buf()
+      local clients = vim.lsp.get_clients({ bufnr = bufnr })
       local mode, mode_hl = statusline.section_mode({ trunc_width = 120 })
       return statusline.combine_groups({
         { hl = mode_hl, strings = { mode } },
@@ -52,13 +56,13 @@ statusline.setup({
         {
           hl = "MiniStatuslineFileinfo",
           strings = {
-            autoformat_status(),
+            can_format(bufnr, clients) and "󰁨" or "",
             word_count(),
             statusline.section_fileinfo({ trunc_width = 120 }),
             "%l:%c",
           },
         },
-        { hl = mode_hl, strings = { lsp_status() } },
+        { hl = mode_hl, strings = { lsp_status(clients) } },
       })
     end,
   },
