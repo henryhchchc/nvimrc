@@ -39,11 +39,13 @@ local function configure_completion(bufnr)
   end
   local enabled = vim.bo[bufnr].buftype == ""
       and #vim.lsp.get_clients({ bufnr = bufnr, method = "textDocument/completion" }) > 0
-  vim.bo[bufnr].autocomplete = enabled
-  vim.bo[bufnr].complete = enabled and "o" or vim.go.complete
+  local options = vim.bo[bufnr]
+  local complete = enabled and "o" or vim.go.complete
+  if options.autocomplete ~= enabled then options.autocomplete = enabled end
+  if options.complete ~= complete then options.complete = complete end
 end
 
-vim.api.nvim_create_autocmd({ "FileType", "InsertEnter", "LspAttach", "LspDetach" }, {
+vim.api.nvim_create_autocmd({ "FileType", "LspAttach", "LspDetach" }, {
   group = completion_group,
   callback = function (event)
     if event.event == "LspDetach" then
