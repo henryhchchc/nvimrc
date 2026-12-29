@@ -8,15 +8,26 @@ local function git_signs_on_attach(bufnr)
     vim.keymap.set("n", key, func, { buf = bufnr, desc = desc })
   end
 
-  bufnmap("<leader>ghs", gs.stage_hunk, "Git Stage Hunk")
-  bufnmap("dp", gs.reset_hunk, "Git Reset Hunk")
+  -- A buffer can be displayed in both diff and ordinary windows.
+  local function hunk_map(key, action, desc)
+    bufnmap(key, function ()
+      if vim.wo.diff then
+        local count = vim.v.count > 0 and tostring(vim.v.count) or ""
+        vim.cmd.normal({ count .. key, bang = true })
+      else
+        action()
+      end
+    end, desc)
+  end
+
+  hunk_map("[c", function () gs.nav_hunk("prev", { target = "all" }) end, "Git Previous Hunk")
+  hunk_map("]c", function () gs.nav_hunk("next", { target = "all" }) end, "Git Next Hunk")
+  hunk_map("do", gs.preview_hunk_inline, "Git Preview Hunk Inline")
+  hunk_map("dp", gs.reset_hunk, "Git Restore Hunk")
+  bufnmap("dO", gs.stage_hunk, "Git Stage/Unstage Hunk")
   bufnmap("<leader>ghS", gs.stage_buffer, "Git Stage Buffer")
-  bufnmap("<leader>ghu", gs.stage_hunk, "Git Stage/Unstage Hunk")
   bufnmap("<leader>ghR", gs.reset_buffer, "Git Reset Buffer")
   bufnmap("<leader>ghd", gs.diffthis, "Git Diffthis")
-  bufnmap("[c", function () gs.nav_hunk("prev") end, "Git Previous Hunk")
-  bufnmap("]c", function () gs.nav_hunk("next") end, "Git Next Hunk")
-  bufnmap("do", gs.preview_hunk_inline, "Git Preview Hunk Inline")
 end
 
 require("gitsigns").setup({
