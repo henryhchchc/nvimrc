@@ -16,10 +16,10 @@ local settings = {
 }
 if vim.fn.executable("displayline") == 1 then
   settings.texlab.build.forwardSearchAfter = true
-  -- Use [Skim](https://skim-app.sourceforge.io) on macOS for forward search.
+  -- Use [Darkline](https://github.com/anomalyco/darkline) on macOS for forward search.
   settings.texlab.forwardSearch = {
-    executable = "displayline",
-    args = { "-b", "-g", "%l", "%p", "%f" },
+    executable = "darkline",
+    args = { "synctex", "forward", "--open", "--source", "%f", "--line", "%l", "%p" },
   }
 end
 
