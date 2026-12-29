@@ -62,7 +62,7 @@ local function toggle_conceal()
   if current_conceal > 0 then
     vim.w.conceal_value = current_conceal
   end
-  utils.toggle("conceallevel", false, { 0, vim.w.conceal_value or 3 })
+  utils.toggle("conceallevel", { 0, vim.w.conceal_value or 3 })
 end
 
 local function toggle_diagnostics()

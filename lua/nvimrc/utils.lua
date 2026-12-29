@@ -7,36 +7,30 @@ local function notify(message)
 end
 
 --- @param option string
---- @param silent boolean?
 --- @param values? {[1]:any, [2]:any}
 --- @param read fun(option: string): any
 --- @param write fun(option: string, value: any)
-local function toggle(option, silent, values, read, write)
+local function toggle(option, values, read, write)
   if values then
     if read(option) == values[1] then
       write(option, values[2])
     else
       write(option, values[1])
     end
-    if not silent then
-      notify("Set " .. option .. " to " .. tostring(read(option)))
-    end
+    notify("Set " .. option .. " to " .. tostring(read(option)))
     return
   end
 
   write(option, not read(option))
-  if not silent then
-    notify((read(option) and "Enabled " or "Disabled ") .. option)
-  end
+  notify((read(option) and "Enabled " or "Disabled ") .. option)
 end
 
 --- Toggle a buffer/window-local option. With `values`, flip between
 --- `values[1]` and `values[2]`; without, flip between true and false.
 --- @param option string
---- @param silent boolean?
 --- @param values? {[1]:any, [2]:any}
-function M.toggle(option, silent, values)
-  toggle(option, silent, values, function (name)
+function M.toggle(option, values)
+  toggle(option, values, function (name)
     return vim.opt_local[name]:get()
   end, function (name, value)
     vim.opt_local[name] = value
@@ -45,10 +39,9 @@ end
 
 --- Same as `M.toggle`, for a buffer variable in `vim.b`.
 --- @param option string
---- @param silent boolean?
 --- @param values? {[1]:any, [2]:any}
-function M.toggle_buf_var(option, silent, values)
-  toggle(option, silent, values, function (name)
+function M.toggle_buf_var(option, values)
+  toggle(option, values, function (name)
     return vim.b[name]
   end, function (name, value)
     vim.b[name] = value
