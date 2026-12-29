@@ -7,8 +7,8 @@ require("nvimrc.plugins.statusline")
 vim.api.nvim_create_autocmd({ "BufReadPost", "BufNewFile" }, {
   group = vim.api.nvim_create_augroup("nvimrc_crates", { clear = true }),
   pattern = "Cargo.toml",
+  once = true,
   callback = function ()
-    vim.api.nvim_clear_autocmds({ group = "nvimrc_crates" })
     require("crates").setup({})
   end,
 })
