@@ -35,7 +35,7 @@
       "version": ">=0.0.0"
     },
     "nvim-treesitter": {
-      "rev": "1285aae97d646781e5993b751d30ec546a27da9a",
+      "rev": "cd617932b93b88306d0e54dfd74b1b79e94ab17a",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -49,7 +49,7 @@
       "version": ">=0.0.0"
     },
     "schemastore.nvim": {
-      "rev": "a3f6efeeab25a8123f7fb1f09af0caefdfefa8f9",
+      "rev": "9653e27aa10ea31111e265f17702a9ccc8db7a0e",
       "src": "https://github.com/b0o/schemastore.nvim"
     },
     "telescope.nvim": {
