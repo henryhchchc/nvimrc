@@ -19,7 +19,7 @@ if vim.fn.executable("darkline") == 1 then
   -- Use [Darkline](https://github.com/anomalyco/darkline) for forward search.
   settings.texlab.forwardSearch = {
     executable = "darkline",
-    args = { "synctex", "forward", "--open", "--source", "%f", "--line", "%l", "%p" },
+    args = { "synctex", "forward", "--open", "--background", "--source", "%f", "--line", "%l", "%p" },
   }
 end
 
