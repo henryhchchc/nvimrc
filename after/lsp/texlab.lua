@@ -14,9 +14,9 @@ local settings = {
     formatterLineLength = 0,
   },
 }
-if vim.fn.executable("displayline") == 1 then
+if vim.fn.executable("darkline") == 1 then
   settings.texlab.build.forwardSearchAfter = true
-  -- Use [Darkline](https://github.com/anomalyco/darkline) on macOS for forward search.
+  -- Use [Darkline](https://github.com/anomalyco/darkline) for forward search.
   settings.texlab.forwardSearch = {
     executable = "darkline",
     args = { "synctex", "forward", "--open", "--source", "%f", "--line", "%l", "%p" },
