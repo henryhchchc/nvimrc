@@ -22,7 +22,6 @@ local keys = {
   { "<leader>fm", "man_pages", desc = "Telescope Find Man Pages" },
   { "gs", "lsp_document_symbols", desc = "Document Symbols" },
   { "gS", "lsp_workspace_symbols", desc = "Workspace Symbols" },
-  { "z=", "spell_suggest", desc = "Telescope Spell Suggestions" },
 }
 
 local function setup()
@@ -41,7 +40,6 @@ local function setup()
 
   telescope.setup({
     pickers = {
-      spell_suggest = { theme = "cursor" },
       help_tags = {
         mappings = { i = { ["<CR>"] = actions.select_vertical } },
       },
