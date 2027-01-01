@@ -19,11 +19,6 @@
       "src": "https://github.com/lewis6991/gitsigns.nvim",
       "version": ">=0.0.0"
     },
-    "indent-blankline.nvim": {
-      "rev": "241f445e6b6e71880a5c535d450e36d9e85c9f61",
-      "src": "https://github.com/lukas-reineke/indent-blankline.nvim",
-      "version": ">=0.0.0"
-    },
     "mini.statusline": {
       "rev": "5b71f198cf3a2039d1786362274316841379b665",
       "src": "https://github.com/nvim-mini/mini.statusline"

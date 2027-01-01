@@ -21,7 +21,7 @@ vim.opt.ignorecase = true
 vim.opt.inccommand = "nosplit"
 vim.opt.laststatus = 3
 vim.opt.list = true
-vim.opt.listchars:append("tab:> ,trail:⋅,nbsp:⋅,multispace:⋅,conceal:?")
+vim.opt.listchars:append("tab:> ,leadtab:│ ,trail:⋅,nbsp:⋅,multispace:⋅,conceal:?")
 vim.opt.mouse = "ar"
 vim.opt.number = true
 vim.opt.pumblend = 5

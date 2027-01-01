@@ -1,3 +1,19 @@
+-- Match window-local guides to the buffer's effective indentation width
+local indent_guides = vim.api.nvim_create_augroup("indent_guides", {})
+local function update_indent_guides()
+  vim.opt_local.listchars:append({ leadmultispace = "│" .. string.rep(" ", vim.fn.shiftwidth() - 1) })
+end
+
+vim.api.nvim_create_autocmd({ "BufWinEnter", "WinEnter", "FileType" }, {
+  group = indent_guides,
+  callback = update_indent_guides,
+})
+vim.api.nvim_create_autocmd("OptionSet", {
+  group = indent_guides,
+  pattern = { "shiftwidth", "tabstop" },
+  callback = update_indent_guides,
+})
+
 -- Auto switch between relative and absolute line numbers
 local number_toggle = vim.api.nvim_create_augroup("number_toggle", {})
 vim.api.nvim_create_autocmd({ "BufEnter", "FocusGained", "InsertLeave", "WinEnter" }, {
