@@ -27,11 +27,17 @@ local function word_count()
     return ""
   end
   local mode = vim.fn.mode()
-  local count = vim.fn.wordcount()
   if mode == "v" or mode == "V" or mode == "\22" then
-    return string.format(" %d (sel)", count.visual_words)
+    return string.format(" %d (sel)", vim.fn.wordcount().visual_words)
   end
-  return string.format(" %d", count.words)
+
+  local tick = vim.api.nvim_buf_get_changedtick(0)
+  local cached = vim.b.statusline_word_count
+  if not cached or cached.tick ~= tick then
+    cached = { tick = tick, words = vim.fn.wordcount().words }
+    vim.b.statusline_word_count = cached
+  end
+  return string.format(" %d", cached.words)
 end
 
 statusline.setup({
